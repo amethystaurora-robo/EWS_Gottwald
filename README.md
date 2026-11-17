@@ -29,43 +29,14 @@ And here's the really cool part. The rare event algorithm we applied earlier mig
 
 ## Results
 
+1. The collapse
+2. The edge state
+3. The stochastic model
+4. The stats
+5. The complete picture
+6. The intermodel comparison
 
-
-We first look at the investigation of the dynamics of the edge state: the unstable basin boundary between on and off attractors, the 'gateway' of transitions \cite{borner2026global}. As an unstable state, it is very sensitive to external perturbations and systems therein can either cross the critical threshold or fall back into the stable on state \cite{liu2015identifying}. While this conjures a notion of a short-lived and chaotic period of system instability, the slow timescale of the ocean provides for a long-lived transient within the edge boundary \cite{borner2026global}, allowing indications of the edge state and distance thereto to serve as EWS. 
-
-The edge state is explicitly calculated in one lower-order and one higher-order model using a bisection and tracking method described in Section II. On this boundary, variables have been identified which reflect dynamics of neither the on or off state, termed \textit{excursive markers} \cite{moinat2026climate,borner2026global,lohmann2024melancholia,lohmann2026predicting,liu2015identifying}. Here, we use the dynamic properties of the edge state to confirm our hypothesis that the path selected by the rare event algorithm may be correctly leading to the edge state. 
-
-Along the same lines, an even earlier EWS predicts the path leading to the edge state, the \textit{instanton}. In a similar way to excursive markers, quantification of the instanton can lead to the description of \textit{jump conditions}, markers of the approach to instanton phase space \cite{giorgini2020precursors}. Edge state dynamics tie into instanton dynamics, because the instanton evolves towards the edge state \cite{lohmann2025role}, reaching an intersection between stable and unstable manifolds \cite{slyman2023rate}. Identifying properties of the edge state and instanton are the first step in building climate networks \cite{moinat2026climate,moinat2026spatial}, detecting system instability \cite{moinat2026climate,ma2019predicting}, defining distances using spatial signatures \cite{moinat2026spatial}, and calculating escape probabilities \cite{ma2022early,chapman2025quantifying} for a full early warning system.
-
-This paper is organised as follows: Section 4 begins with a simple low-order chaotic model. We collapse the AMOC within the system by using our biasing rare event algorithm. We then calculate the edge state for the system, and compare our deterministic collapse trajectory to the edge state phase space. Next, we take our deterministic model and homogenize the chaotic atmosphere component to become a fully stochastic system capable of spontaneous collapse. We use the stochastic system to calculate the instanton, and compare that with our deterministic collapse paths. We then compare the collapse paths against the edge state for varied freshwater forcing scenarios, and find the probability of each. Then we map the path from the off state back to the off state for the same scenarios. Finally, we compare our findings to a higher-order model, looking at edge state dynamics and hypothesising the instanton path for the higher order model.
-
-### Rare Event Algorithms
-The first step in our research is obtaining a model which is bi-stable, and capable
-of crossing tipping thresholds through internal system variability. Noise-induced
-transitions are achieved through timescale separations between interacting cli-
-mate sub-systems where the slower system reaches a critical threshold based on
-stochastic variability in the faster system [33]. For the AMOC, this takes the
-form of a coupled system with a slow ocean and a fast, chaotic atmosphere. Be-
-cause the input from the atmosphere is random, the probability of it exerting the
-right amount of forcing to be a tipping pressure is very low. Extensive time and
-computational power would be required to observe even one of these stochas-
-tic transitions. A faster and less computationally intense method of observing
-these collapses is a rare event algorithm. The algorithm iteratively clones tra-
-jectories headed towards collapse and kills the others, succeeding in creating a
-distribution of trajectories which are dominated by tipping behaviour.
-Although cloning and killing rare event algorithms and their theory have
-existed at least since the early 2000s, they were not applied to climate modelling
-until 2021 in studying extreme heatwaves [40]. Since then, rare event algorithms
-have been adapted for other climate sub-systems [41–43]. In [43], use of the rare
-event algorithm was successful in causing an internally driven AMOC collapse
-in the intermediate-complexity model PLASIM-LSG.
-Due to collapse events in the AMOC being very rare in models, a need arises for an algorithm which oversamples tails of the distribution of state variables in the AMOC under normal dynamics, to provide an ensemble of collapsed trajectories. This is achieved through a rare event algorithm, which assigns weights to each trajectory in an ensemble at regular resampling intervals, cloning those with higher weights proportional to their weight and killing trajectories with weights near zero. An illustration of the rare event algorithm is shown below, where the ensemble can be seen moving from its normal dynamics to the rare event of interest.
-
-<p>
-  <img src="https://github.com/amethystaurora-robo/EWS_Gottwald/blob/main/figures/rareevent.jpg" width="400">
-</p>
-
-After the rare event algorithm is applied, the peak of the distribution of trajectories shifts from normally distributed dynamics to a peak in the tail, making rare events common. The trajectories can then be re-weighted to determine their probability of collapse under normal dynamics.
+n. The trajectories can then be re-weighted to determine their probability of collapse under normal dynamics.
 
 <p>
   <img src="https://github.com/amethystaurora-robo/EWS_Gottwald/blob/main/figures/importance_sampling.png" width="400">

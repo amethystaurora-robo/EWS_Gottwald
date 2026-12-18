@@ -42,24 +42,6 @@ n. The trajectories can then be re-weighted to determine their probability of co
   <img src="https://github.com/amethystaurora-robo/EWS_Gottwald/blob/main/figures/importance_sampling.png" width="400">
 </p>
 
-\section{Methods}
-
-
-\subsection{A Low-Order Chaotic Model: The Gottwald Model}
-
-The Gottwald model couples the well-known Lorenz84 \cite{lorenz1984irregularity} atmospheric model and Stommel 2-box oceanic models \cite{stommel1961thermohaline} to create a fast-slow system where atmospheric and oceanic properties are exchanged in a two-way coupling \cite{gottwald2021model, oh2025noise}. 
-
-The Lorenz-84 model of the atmosphere defines a simplified Hadley circulation with three ordinary differential equations \cite{lorenz1984irregularity}:
-
-\begin{align}
-\dot{x} &= -(y^2 + z^2) - a(x - F) \\
-\dot{y} &= xy - bxz - (y - G) \\
-\dot{z} &= bxy - xz - z
-\end{align}
-
-where $x$ represents intensity of westerlies as well as the poleward temperature gradient, and $y$ and $z$ are the cosine and sine phases of large-scale eddies, respectively. The coefficients $a$ and $b$ control displacement and damping of the westerly current compared to the eddies, and $F$ and $G$ are relaxation terms for $x$ and $y$ in an uncoupled model. \cite{lorenz1984irregularity}. 
-
-The conceptual 2-box Stommel oceanic model assumes the ocean is split into two boxes, polar and equatorial, with temperature, $(T_e, T_p)$ and salinity, $(S_e, S_p)$. Gradients represent the strength of the AMOC circulation, defined as $T = T_e - T_p$ and $S = S_e - S_p$. The overturning rate is proportional to the resulting density differences, representing the basic mechanism of NADW formation and allowing for bi-stability \cite{rahmstorf1996freshwater}. The strength of AMOC flow, $\Psi = T - S$, is thermally driven ($\Psi > 0$) in the on state, but transitions to being salinity driven when $\Psi < 0$ \cite{stommel1961thermohaline, mehling2024limits}.
 
 The Stommel two-box model is described by:
 

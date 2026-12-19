@@ -330,44 +330,7 @@ To complete the picture, we investigate returns of the system from AMOC off to A
 \begin{figure}[H]
 \centering
 \subfloat[]{\includegraphics[width=0.45\textwidth]{figures/sigma_instanton_changes_SDE (1).png}}
-\subfloat[]{\includegraphics[width=0.45\textwidth]{figures/sigma_instanton_back_changes_SDE (1).png}} \\
-\subfloat[]{\includegraphics[width=0.45\textwidth]{figures/instanton_complete.png}}
-\caption{Instantons calculated from varied $\sigma_0$ are shown in the phase space of $T$ and $S$, from on to off (a) and off to on (b). The complete hysteresis diagram is shown in c.}
-\label{fig:hysteresis}
-\end{figure} 
 
-Assuming now that the rare event algorithm does indeed bias trajectories towards the instanton path, we turn to a higher-order model where the instanton cannot be calculated explicitly, PLASIM-LSG. The N-tipping experiment of \cite{cini2024simulating} was reproduced, resulting in a transition from the AMOC on to the off state in a 100-member ensemble integrated for 140 years. A collapse occurs by Year 100, as shown in Figure~\ref{fig:plasim_collapse}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{figures/amoc_collapse_fixed.png}
-    \caption{A time series of the AMOC index is shown, with a clear transition around Year 100.}
-    \label{fig:plasim_collapse}
-\end{figure}
-
-PLASIM-LSG's excursive markers as discussed in \cite{borner2026global}, represent physical characterisations of the edge state, and would serve as EWS that are easier to identify than edge state variables which instead remain near the on or off attractors. Following \cite{borner2026global}, we assume these variability of the edge state compared to on and off attractors to be described largely by three components, namely the meridional salinity gradients, the vertical salinity gradient, and the salinity anomaly, explained in detail in Section IV. We have also included sea surface temperature, to compare transition paths between the Gottwald model and PLASIM-LSG.
-
-Meridional salinity and temperature gradients are calculated as in the Gottwald model, with the polar box subtracted from the equatorial box, shown in Figures~\ref{fig:gradients}a (temperature) and 11b (salinity). A sharp spike is obvious in the meridional salinity gradient when polar and equatorial boxes diverge in the edge state.
-
-\begin{figure}[H]
-    \centering
-    \subfloat[]{\includegraphics[width=0.45\textwidth]{figures/plasim_s_gradient.png}}
-    \subfloat[]{\includegraphics[width=0.45\textwidth]{figures/plasim_sst_gradient.png}}
-    \caption{Sea surface salinity (a) and temperature (b) gradients are shown as a function of time, with sea surface salinity exhibiting an excursion during the edge state period around Year 80.}
-    \label{fig:gradients}
-\end{figure}
-
-
-The deterministic collapse path in the phase space of $T$, the sea surface temperature gradient in PLASIM-LSG, and $S$, average salinity gradient in the depths 100-1000m, or meridional salinity gradient, is demonstrated in Figure~\ref{fig:plasim_paths}a. The edge state excursive markers meridional salinity gradient, vertical salinity gradient, and salinity anomaly are demonstrated in the 3D plot in Figure~\ref{fig:plasim_paths}b, confirming results of \cite{borner2026global}, and confirming the passing of our collapse path through the edge state. The salinity anomaly difference between off and on states is shown in Figure~\ref{fig:plasim_paths}c, with the anomaly difference decreasing around Greenland.  
-
-\begin{figure}[H]
-    \centering
-    \subfloat[]{\includegraphics[width=0.45\textwidth]{figures/plasim_plot_3D_salts.png}}
-    \subfloat[]{\includegraphics[width=0.45\textwidth]{figures/on.png}}\\
-    \subfloat[]{\includegraphics[width=0.45\textwidth]{figures/plasim_deep_map.png}}
-    \caption{Sea surface salinity (a) and temperature (b) gradients are shown as a function of time, with sea surface salinity exhibiting an excursion during the edge state period around Year 80. The salinity anomaly (c) difference between off and on states is shown spatially distributed in the map. A decrease in the anomaly is seen around Greenland.}
-    \label{fig:plasim_paths}
-\end{figure}
 
 
 \section{Conclusions}

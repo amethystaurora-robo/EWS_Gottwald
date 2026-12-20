@@ -67,18 +67,7 @@ where  $\epsilon_f$ represents the ratio of timescales of the fast atmosphere an
 The atmospheric driving terms $\frac{x-\bar{x}}{\sqrt{\epsilon_f}}$ and $\frac{\Delta - \bar{\Delta}}{\sqrt{\epsilon_f}}$ converge to Brownian motion as $\epsilon_f \to 0$ \cite{gottwald2021model}, allowing for the integrated fast chaotic variable to act as noise on the slower timescale of the ocean. The final 5-dimensional coupled model is given by:
 
 
-\begin{align}
-\dot{x} &= \frac{1}{\epsilon_f}(-\Delta - a(x - F_0 - F_1T)) \\
-\dot{y} &= \frac{1}{\epsilon_f}(xy - bxz - (y-G_0 + G_1T)) \\
-\dot{z} &= \frac{1}{\epsilon_f}(bxy + xz -z)
-\end{align}
 
-\begin{align}
-\dot{T} &= \frac{-1}{\epsilon_a}(T-\Theta(t))-T-\mu|S-T|T\\
-\dot{S} &= \sigma(t) - S - \mu|S-T|S
-\end{align}
-
-A two way coupling is achieved, with the atmosphere driving the ocean through $\sigma_0$ and $\Theta$, and the ocean driving the atmosphere through the meridional temperature gradient, $F$. Here the sea ice component from the original Gottwald model has been removed as in \cite{mehling2024limits}.
 
 Table~\ref{table:parameters} gives the values used in our model.
 

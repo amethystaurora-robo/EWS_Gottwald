@@ -150,16 +150,6 @@ One fast atmospheric timestep, $\delta_f$, is related to one slow oceanic timest
 \end{equation}
 where $\gamma$ describes the ratio of fast to slow timesteps and $\epsilon_f$ is the coupling term. We represent these fast-slow dynamics as:
 
-\begin{align}
-x = [x,y,z], \dot{x} = \frac{1}{\epsilon_f}g_1(X) + \frac{1}{\epsilon_f}g_2(x) \\
-X = [T,S], \dot{X} = a(X) + \frac{1}{\sqrt{\epsilon_f}}b(x)
-\end{align}
-
-where $a(X)$ is the oceanic drift term and $b(x)$ represents the noise driven by the atmosphere. Homogenisation theory \cite{engel2021homogenization} states that as $\epsilon_f \to 0$, 
-
-\begin{equation}
-d(X) = a(X)dt + \sigma(X)dW
-\end{equation}
 
 where $dW$ is a Wiener process, so that in the limit of infinite timescale separation, stochastic dynamics have been made implicit in the slow variables. The coefficient $\sigma(X)$ describes the noise strength, which is given by a covariance matrix, $\sigma(X)\sigma(X)^{T}$:
 

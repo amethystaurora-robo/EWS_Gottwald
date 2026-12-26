@@ -114,17 +114,7 @@ k\tau_c\sigma^2 \approx\mathbb{E}_k\left[\frac{1}{T_a}\int_0^{T_a} f(X(t))dt\rig
 \end{equation}
 
 
-where $f(X(t))$ is the observable and $T_a$ gives the total simulation time. Hence the time-averaged observable value, is approximately proportional to $k$. $k$ is then the biasing parameter, and its value is given by $k=\frac{a}{\tau_c\sigma^2}$, where $a$ is the anomaly. After parameters $a$, $k$ and $\tau_c$ have been selected, the simulations are run with the rare event algorithm stopping at each resampling time to assign weights to each trajectory. The weight assigned to each trajectory in an ensemble, $w_j$ at time $t_i$, is given by:
-
-\begin{equation}
-w_j(t_i) = \frac{e^{k\int_{t_i-1}^{t_i}f(X_j(t))dt}}{Z_i}
-\end{equation}
-
-so that for $k>0$ ($k<0$), larger (smaller) values of $f(X_j(t))$ are selected for cloning. $Z_i$ is the normalisation, given by the mean $w_j(t_i)$:
-
-\begin{equation}Z_i = \frac{1}{N}\sum_{j=1}^{N}w_j(t_i)\end{equation}
-
-Trajectories with weights near zero are killed and those with higher weights are cloned proportionally to their weight (keeping the same number of trajectories overall). A small random perturbation, $r \sim \mathcal{U}(-1,1)$ with a noise amplitude of $\epsilon = 10^{-5}$ is added to each cloned trajectory. After adding the perturbations to the cloned trajectories, the simulation is run again, and the process repeats.
+where $f(X(t))$ is the observable and $T_a$ gives the total simulation time. Hence the time-averaged observable value, is approximately proportional to $k$. $k$ is then the biasing parameter, and its value is given by $k=\frac{a}{\tau_c\sigma^2}$, where $a$ is the anomaly. After parameters $a$, $k$ and $\tau_c$ have been selected, the simulations are run with the rare event algorithm stopping at each 
 
 The full experimental design began with a run of $50,000$ years to provide a control for comparison between states. Snapshots of the full system were taken from the $50,000$-year control run at regular intervals, and used as initial conditions for  the ensemble of $10,000$ trajectories. The rare event algorithm was applied at regular sampling intervals, $\tau_c$. Experiments were conducted applying the algorithm to $T$, $S$ and $\Psi$ separately. In practice, this works best in chunks, where $10$ ensembles of $1000$ trajectories are run in parallel, to prevent degeneracy of ancestors. The path was mapped in the phase space of $T$ and $S$ from initial conditions in the on state to the off state. Probabilities of collapse were estimated by assigning a binary value to each collapse event, and re-weighting events by their inverse to find expectation values in an ensemble of $10,000$ trajectories under normal dynamics.
 

@@ -118,15 +118,7 @@ where $f(X(t))$ is the observable and $T_a$ gives the total simulation time. Hen
 
 The full experimental design began with a run of $50,000$ years to provide a control for comparison between states. Snapshots of the full system were taken from the $50,000$-year control run at regular intervals, and used as initial conditions for  the ensemble of $10,000$ trajectories. The rare event algorithm was applied at regular sampling intervals, $\tau_c$. Experiments were conducted applying the algorithm to $T$, $S$ and $\Psi$ separately. In practice, this works best in chunks, where $10$ ensembles of $1000$ trajectories are run in parallel, to prevent degeneracy of ancestors. The path was mapped in the phase space of $T$ and $S$ from initial conditions in the on state to the off state. Probabilities of collapse were estimated by assigning a binary value to each collapse event, and re-weighting events by their inverse to find expectation values in an ensemble of $10,000$ trajectories under normal dynamics.
 
-\subsection{The Edge State}
 
-Discovering where the edge state lies in the dynamics of the Gottwald model allows us to run a preliminary check on whether our deterministic collapses are crossing the boundary. Defining the edge state begins with an edge tracking algorithm initially designed for turbulent flow \cite{skufca2006edge}, and applied to climate modelling thereafter \cite{lucarini2017edge,lohmann2025role,borner2026global}. The edge of the Gottwald model has already been described in \cite{mehling2024limits} and the associated Julia package, CriticalTransitions v0.8.0 \cite{borner_climate_2025} allowed us to reproduce these results. 
-
-We begin with two system states, $u_1$, and $u_2$, which belong to different attractors. These are obtained from deterministic simulations where a transition has been achieved. Two simulations of the given model are initiated in parallel, using $u_1$ and $u_2$ as the starting states, until the two states diverge by a specified Euclidean distance tolerance threshold, $\epsilon_1 = 10^{-8}$. The starting states of the next parallel simulations are taken as a bisection along a straight line in this result so that the two new initial starting states diverge by the Euclidean distance tolearance threshold, $\epsilon_2 = 10^{-9}$. This repeats until a convergence to the basin boundary has been achieved \cite{mehling2024limits}. 
-
-In the Gottwald model, the edge state has been mapped only in the phase space of $T$ and $S$, as the chaotic dynamics of the atmosphere do not converge after $100$ iterations, and because we are interested in the collapse path of the oceanic variables. 
-
-Edge tracking in PLASIM-LSG takes the same form as in the Gottwald model. The higher-dimensionality allows for the identification of excursive markers, variables which identify the edge state by their difference from either attractor. These markers have been discussed in more detail in Section 4.6.  
 
 \subsection{The Stochastic Model}
 

@@ -36,37 +36,6 @@ And here's the really cool part. The rare event algorithm we applied earlier mig
 5. The complete picture
 6. The intermodel comparison
 
-n. The trajectories can then be re-weighted to determine their probability of collapse under normal dynamics.
-
-<p>
-  <img src="https://github.com/amethystaurora-robo/EWS_Gottwald/blob/main/figures/importance_sampling.png" width="400">
-</p>
-
-
-The Stommel two-box model is described by:
-
-\begin{align}
-\dot{T} &= \frac{-1}{\epsilon_a}(T-\Theta(t))-T-\mu|S-T|T\\
-\dot{S} &= \sigma(t) - S - \mu|S-T|S
-\end{align}
-
-where $\mu$ gives the strength of the transport and $\sigma(t)$ represents freshwater flux \cite{gottwald2021model}.  $\epsilon_a$ is the relaxation of the deep ocean temperature to $\Theta(t)$, the ambient temperature. 
-
-The Stommel and Lorenz-84 models are coupled through temperature gradients and freshwater flux. $\Theta(t)$ is driven by the atmosphere's thermal wind balance:
-
-\begin{align}
-\Theta(t) &= \Theta_0 + \Theta_1  \frac{(x_n-\bar{x_n})}{(\sqrt{\epsilon_f})}
-\end{align}
-
-where  $\epsilon_f$ represents the ratio of timescales of the fast atmosphere and slow ocean. $\sigma(t)$ becomes a function of the atmosphere's sine and cosine phases of large-scale eddies, $\Delta=y^2+z^2$. 
-
-\begin{align}
-\sigma(t) &= \sigma_0 + \sigma_1  \frac{(\Delta - \bar{\Delta})}{(\sqrt{\epsilon_f})}
-\end{align}
-
-The atmospheric driving terms $\frac{x-\bar{x}}{\sqrt{\epsilon_f}}$ and $\frac{\Delta - \bar{\Delta}}{\sqrt{\epsilon_f}}$ converge to Brownian motion as $\epsilon_f \to 0$ \cite{gottwald2021model}, allowing for the integrated fast chaotic variable to act as noise on the slower timescale of the ocean. The final 5-dimensional coupled model is given by:
-
-
 
 
 Table~\ref{table:parameters} gives the values used in our model.
@@ -89,25 +58,6 @@ $\epsilon_f$    & ratio of timescales of fast atmosphere and slow ocean & $0.000
 \end{tabularx}
 \label{table:parameters}
 \end{table}
-
-\subsection{Rare Event Algorithm}
-
-Rare event algorithms come out of the theory of importance sampling, which says that some random variables contribute more to the variance of the sample than others. Oversampling these 'important' variables creates a new distribution with a reduced variance \cite{smith1997quick}. In our work, the new distribution of interest is collapse events found at extremes of the distribution.
-
-The rare event algorithm used in \cite{ragone2018computation, cini2024simulating} oversamples trajectories headed towards collapse by assigning a weight to each trajectory in an ensemble at each resampling time, based on its proximity to tipping behaviour. Trajectories with weights close to zero are killed, and trajectories with higher weights are cloned proportional to their weight, resulting in an ensemble of trajectories containing a higher proportion of collapse events. 
-
-The algorithm requires selecting a physically reasonable resampling time and an anomaly to bias towards. The resampling time is the time at which the simulation is stopped and trajectories are killed or cloned. A reasonable value for the resampling time is the point at which the auto-correlation decays to zero, since it is assumed that trajectories become independent of each other at this point. For a time series $X(t)$, the normalized auto-correlation function (ACF) is defined as:
-
-\begin{align}
-    R(t) &= \frac{((X(s)-\mu)(X(s+t)-\mu))}{\sigma^2}
-\end{align}
-where $s$ gives the starting time, $\mu$ is the mean of the time series and $\sigma^2$ is the variance. The auto-correlation of the system is averaged across sliding windows of 50 years to reduce noise.  The memory timescale of the system is quantified with the integral auto-correlation time,
-
-\begin{align}\tau_c &= \int_{0}^{+\infty}R(t)dt\end{align}
-
-where $dt$ is the time step and $\tau_c$ corresponds to the area under the auto-correlation curve. In practice, this integral was approximated numerically using the sum. With our resampling time, $\tau_c=1$ selected, we can now choose the target anomaly.
-
-This anomaly, which the distribution will be biased towards, may be found in the tail of the distribution, $c$ standard deviations below/above the mean. In the Gottwald model, reasonably long simulations do not exhibit collapse events. Hence selecting the anomaly requires some trial and error. After several iterations, we have selected an anomaly, $c=-30, c=30$ for collapses of $\Psi$ and $S$ respectively. The distribution is biased according to the following:
 
 \begin{equation}
 k\tau_c\sigma^2 \approx\mathbb{E}_k\left[\frac{1}{T_a}\int_0^{T_a} f(X(t))dt\right]

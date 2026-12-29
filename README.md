@@ -70,52 +70,7 @@ The full experimental design began with a run of $50,000$ years to provide a con
 
 
 
-\subsection{The Stochastic Model}
-
-We hypothesised that the collapse path taken in the deterministic model aligns with the instanton, the least energy path between on and off states. To determine the instanton in $T$ and $S$, we must reduce the system to its slow-only dynamics. Exploiting the two-way coupling of the ocean and atmosphere, we can implicitly code the atmosphere into an ocean-only model, allowing for the creation of a stochastic system which can tip without the use of the rare event algorithm, and hence for which the instanton can be calculated. 
-
-One fast atmospheric timestep, $\delta_f$, is related to one slow oceanic timestep, $\delta_s$, according to
-\begin{equation}
-\gamma = \frac{\delta_s}{\delta_f},
-\qquad
-\delta_s = \frac{\delta_f}{\epsilon_f},
-\end{equation}
-where $\gamma$ describes the ratio of fast to slow timesteps and $\epsilon_f$ is the coupling term. We represent these fast-slow dynamics as:
-
-
-where $dW$ is a Wiener process, so that in the limit of infinite timescale separation, stochastic dynamics have been made implicit in the slow variables. The coefficient $\sigma(X)$ describes the noise strength, which is given by a covariance matrix, $\sigma(X)\sigma(X)^{T}$:
-
-\begin{align}
-Q(T) = \begin{pmatrix} 
-        \sigma_{T}^2 & \sigma_{TS} \\
-        \sigma_{TS} & \sigma_{S}^2
-        \end{pmatrix}
-\end{align}
-
-where $\sigma_{T}^2$ and $\sigma_{S}^2$ are the variances of temperature and salinity, respectively, and $\sigma_{TS}$ is the covariance between the two variables. This matrix is found by holding the oceanic properties, $X$, fixed while the atmospheric forcing, $b(x(0))$ is compared to itself at lag, $b(x(t))$, averaging the comparisons across the atmosphere's long-term state and integrating each lag:
-
-\begin{align}
-\sigma(X)\sigma(X)^{T}=\int_{0}^{\infty} dt \int d\mu_X(x)\,
-(b(x(0)) \otimes b(x(t))+b(x(t)) \otimes b(x(0))
-\end{align}
-
-where $\otimes$ is a tensor product and $\mu_X(x)$ is the invariant measure of the fast system. Noise can then be given as independent random Guassian draws which are related by the correlation of $S$ and $T$, and where the correlation depends on $T$.
-
-Because the atmosphere depends on $T$, the covariance matrix must be defined as a function of $T$ for all $T$. In practice, a family of diffusion matrices was calculated for $100$ values of $T$, and a cubic fit was applied to the returned data to give an estimate of the covariance matrix. The final stochastic model capable of spontaneous noise-induced transitions is below:
-
-\begin{align}
-\dot{T} = dt(\frac{-1}{\epsilon_a}(T-\Theta_0) - T - \mu|S-T|T) + x_1\sqrt{dt}\\
-\dot{S} = dt(\sigma_0-S-\mu|S-T|S) + x_2\sqrt{dt}
-\end{align}
-
-where $(x1, x2)$ are the two independent random normals related by the correlation of $S$ and $T$, and where $T$ is state-dependent. This approximates the correlated additive and multiplicative noise used in the original Gottwald deterministic model.
-
-\subsection{The Instanton}
-
-In general terms, the instanton is the minimum energy and maximum likelihood path between two states \cite{vanden2008geometric}. The mathematical foundation behind the calculation of instantons is based largely on Freidlin-Wentzell large deviation theory, out of which comes the idea of the associated Freidlin-Wentzell action \cite{freidlin1998random}. The action of the path measures the deviation of a path's velocity, $\phi$ from its deterministic drift, $a(\phi)$:
-
-\begin{align}
-\phi(t) = (T(t), S(t)) \\
+(t)) \\
 S_{Ta}(\phi) = \frac{1}{2}\int_{0}^{T_a} <\dot{\phi} - a(\phi),x^{-1}(\dot{\phi}-a(\phi))>dt
 \end{align}
 

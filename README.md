@@ -70,20 +70,7 @@ The full experimental design began with a run of $50,000$ years to provide a con
 
 
 
-(t)) \\
-S_{Ta}(\phi) = \frac{1}{2}\int_{0}^{T_a} <\dot{\phi} - a(\phi),x^{-1}(\dot{\phi}-a(\phi))>dt
-\end{align}
-
-where $\phi(0) \in A$ (AMOC on) and $\phi(T_{a}) \in B$ (AMOC off). The minimum action path is found by comparing all actions of all possible paths. Of the many instanton methods, we have selected the geometric minimum action method (gMAM) \cite{vanden2008geometric, grafke2015instanton} for our purposes, which can be applied to systems with state-dependent noise. 
-
-The gMAM method has been implemented using the Julia package CriticalTransitions v0.9.0 \cite{borner2025climate}. The stochastic model defined in Equations 24 and 25 is split into drift and diffusion terms, which are passed as separate arguments in the CoupledSDEs method to allow for multiplicative noise. Starting and ending states are defined as $t_i=(0.57,0.43)$ and $t_F = (0.73,0.76)$ respectively. The instanton is found by iterating over all possible paths, and comparing each path, $x$, to a control, $u$, to minimise the Freidlin-Wentzell action.
-
-We then compare our instanton calculation to our deterministic collapse paths, and observe variations in instantons as $\sigma_0$ is varied. As an added benefit of the calculation, we are able to determine the path from the off state back to the on state, and thus complete a hysteresis diagram for the Gottwald model. 
- 
-
-\subsection{PLASIM-LSG: A Higher-Order Model}
-
-A model intercomparison was conducted to demonstrate the application of a rare event algorithm for the characterisation of the instanton. PlaSim-LSG is an Earth System Model of Intermediate Complexity (EMIC). It has been based on a simplified general circulation model, the Portable University Model of the Atmosphere (PUMA) \cite{fraedrich2005planet, mehling2023high} which contains a spectral dynamical core based on the moist primitive equations.  This has been coupled with systems of lower complexity including land-surface processes, vegetation, and sea ice \cite{fraedrich2005planet}. PlaSim has then been coupled with the large-scale geostrophic ocean (LSG) \cite{shifterjhardenberg}. The added LSG component better simulates centennial AMOC variability which is influenced by geostrophic changes \cite{mehling2023high}. 
+te the application of a rare event algorithm for the characterisation of the instanton. PlaSim-LSG is an Earth System Model of Intermediate Complexity (EMIC). It has been based on a simplified general circulation model, the Portable University Model of the Atmosphere (PUMA) \cite{fraedrich2005planet, mehling2023high} which contains a spectral dynamical core based on the moist primitive equations.  This has been coupled with systems of lower complexity including land-surface processes, vegetation, and sea ice \cite{fraedrich2005planet}. PlaSim has then been coupled with the large-scale geostrophic ocean (LSG) \cite{shifterjhardenberg}. The added LSG component better simulates centennial AMOC variability which is influenced by geostrophic changes \cite{mehling2023high}. 
 
 We have used PLASIM-LSG v1 with default settings, which gives an AMOC in present-day conditions \cite{shifterjhardenberg, borner2026global}. Parameters selected for PlaSim-LSG follow those described in \cite{cini2024simulating}, where the resampling time of the rare event algorithm is $1$ year, allowing for the completion of one seasonal cycle, and biasing parameter is $k=-3$. PlaSim-LSG  has been configured with a T21 resolution and with 10 vertical layers. The strength of the overturning of the AMOC is measured in Sverdrups (Sv), with 1 Sverdrup equalling 1 million cubic meters per second, where the average flow in higher latitudes is about 17.0 Sv \cite{weijer2019stability}, and the threshold of collapse in this study is 10.0 Sv. Simulations of PlaSim-LSG are conducted on the high-performance computing service, running 10 trajectories in parallel to improve the speed of the model. 
 

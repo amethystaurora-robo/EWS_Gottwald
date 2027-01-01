@@ -59,22 +59,7 @@ $\epsilon_f$    & ratio of timescales of fast atmosphere and slow ocean & $0.000
 \label{table:parameters}
 \end{table}
 
-\begin{equation}
-k\tau_c\sigma^2 \approx\mathbb{E}_k\left[\frac{1}{T_a}\int_0^{T_a} f(X(t))dt\right]
-\end{equation}
-
-
-where $f(X(t))$ is the observable and $T_a$ gives the total simulation time. Hence the time-averaged observable value, is approximately proportional to $k$. $k$ is then the biasing parameter, and its value is given by $k=\frac{a}{\tau_c\sigma^2}$, where $a$ is the anomaly. After parameters $a$, $k$ and $\tau_c$ have been selected, the simulations are run with the rare event algorithm stopping at each 
-
-The full experimental design began with a run of $50,000$ years to provide a control for comparison between states. Snapshots of the full system were taken from the $50,000$-year control run at regular intervals, and used as initial conditions for  the ensemble of $10,000$ trajectories. The rare event algorithm was applied at regular sampling intervals, $\tau_c$. Experiments were conducted applying the algorithm to $T$, $S$ and $\Psi$ separately. In practice, this works best in chunks, where $10$ ensembles of $1000$ trajectories are run in parallel, to prevent degeneracy of ancestors. The path was mapped in the phase space of $T$ and $S$ from initial conditions in the on state to the off state. Probabilities of collapse were estimated by assigning a binary value to each collapse event, and re-weighting events by their inverse to find expectation values in an ensemble of $10,000$ trajectories under normal dynamics.
-
-
-
-te the application of a rare event algorithm for the characterisation of the instanton. PlaSim-LSG is an Earth System Model of Intermediate Complexity (EMIC). It has been based on a simplified general circulation model, the Portable University Model of the Atmosphere (PUMA) \cite{fraedrich2005planet, mehling2023high} which contains a spectral dynamical core based on the moist primitive equations.  This has been coupled with systems of lower complexity including land-surface processes, vegetation, and sea ice \cite{fraedrich2005planet}. PlaSim has then been coupled with the large-scale geostrophic ocean (LSG) \cite{shifterjhardenberg}. The added LSG component better simulates centennial AMOC variability which is influenced by geostrophic changes \cite{mehling2023high}. 
-
-We have used PLASIM-LSG v1 with default settings, which gives an AMOC in present-day conditions \cite{shifterjhardenberg, borner2026global}. Parameters selected for PlaSim-LSG follow those described in \cite{cini2024simulating}, where the resampling time of the rare event algorithm is $1$ year, allowing for the completion of one seasonal cycle, and biasing parameter is $k=-3$. PlaSim-LSG  has been configured with a T21 resolution and with 10 vertical layers. The strength of the overturning of the AMOC is measured in Sverdrups (Sv), 
-
-We begin with the deterministic collapse events that were oversampled using the rare event algorithm. Table~\ref{table:exps} shows experiments applied to each observable, $T$, $S$ and $\Psi$, and the anomalies, $a$, that were targeted in terms of standard deviations from the mean. While $k$ has been calculated explicitly for each experiment, $k$ was varied in practice to determine the lowest possible biasing that results in a collapse, with the goal of maximising the number of original ancestors that are cloned and have descendants in the final distribution. We found that the minimum biasing parameter was equally or more effective than a stronger one, with collapses sometimes occurring after fewer model years at lower values of $k$. However, minimising $k$ did not entirely solve the problem of ancestor degeneracy, which was solved through running 10 instances of 1000 trajectories, forcing the very degenerate ensemble to select $x>10$ ancestors for each simulaton.
+final distribution. We found that the minimum biasing parameter was equally or more effective than a stronger one, with collapses sometimes occurring after fewer model years at lower values of $k$. However, minimising $k$ did not entirely solve the problem of ancestor degeneracy, which was solved through running 10 instances of 1000 trajectories, forcing the very degenerate ensemble to select $x>10$ ancestors for each simulaton.
 
 \begin{table}[H]
 \centering

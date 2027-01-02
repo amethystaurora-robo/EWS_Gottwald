@@ -150,12 +150,6 @@ $\sigma_0$ & Expectation \\
 \end{table}
 
 
-To complete the picture, we investigate returns of the system from AMOC off to AMOC on. With each experiment in Table~\ref{table:exps} repeated for the opposite anomaly, no transitions from off to on were observed in the deterministic model. However, the instanton path back to the on state can be easily calculated by reversing the end states and initial states given to the algorithm. In Figure~\ref{fig:hysteresis}a the instanton from the on state to the off state is shown with varied $\sigma_0$, and again from the off to the on state in Figure~\ref{fig:hysteresis}b. The resulting hysteresis diagram in Figure~\ref{fig:hysteresis}c demonstrates that a return to the on state after collapse is not as simple as the initial collapse. 
-
-\begin{figure}[H]
-\centering
-\subfloat[]{\includegraphics[width=0.45\textwidth]{figures/sigma_instanton_changes_SDE (1).png}}
-
 
 
 \section{Conclusions}
